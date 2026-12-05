@@ -1,0 +1,11 @@
+.gradle/
+**/build/
+local.properties
+vendor/*
+!vendor/README.md
+*.jks
+*.keystore
+*.apk
+*.dex
+__pycache__/
+.idea/
