@@ -24,6 +24,8 @@ public final class DesktopMain {
                 if(fields[0].equals("tap")){canvas().bridgePointer(0,Integer.parseInt(fields[1]),Integer.parseInt(fields[2]));platform.pump(80);canvas().bridgePointer(1,Integer.parseInt(fields[1]),Integer.parseInt(fields[2]));platform.pump(800);}
                 else if(fields[0].equals("key")){int key=Integer.parseInt(fields[1]);canvas().bridgeKey(key,true);platform.pump(80);canvas().bridgeKey(key,false);platform.pump(800);}
                 else if(fields[0].equals("wait"))platform.pump(Long.parseLong(fields[1]));
+                else if(fields[0].equals("hold")){int x=Integer.parseInt(fields[1]),y=Integer.parseInt(fields[2]);canvas().bridgePointer(0,x,y);platform.pump(Long.parseLong(fields[3]));canvas().bridgePointer(1,x,y);platform.pump(40);}
+                else if(fields[0].equals("snap")){File snapshot=new File(output.getAbsoluteFile().getParentFile(),fields[1]+".png");if(platform.frame!=null)ImageIO.write(platform.frame.bitmap,"png",snapshot);}
             }
             if(platform.frame==null)throw new IllegalStateException("Game produced no frames");
             output.getAbsoluteFile().getParentFile().mkdirs();ImageIO.write(platform.frame.bitmap,"png",output);
