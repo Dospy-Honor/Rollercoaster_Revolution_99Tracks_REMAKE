@@ -38,6 +38,11 @@ jobs:
           log-accepted-android-sdk-licenses: false
       - name: Install cloud build SDK components
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Keep debug signing identity across builds
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: roller-debug-signing-v1
       - name: Build and test Android
         run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
       - name: Upload installable APK
